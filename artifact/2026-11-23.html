@@ -1,0 +1,312 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Cybersecurity Digest</title>
+<style>
+  /*
+    Layout: single-column newsletter, masthead + dated rule, category-marked
+    news items on the left border, a distinct dashed "field note" card for
+    the beginner feature at the end. Kept consistent with prior issues.
+  */
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #eceff7;
+    --fg: #171c2b;
+    --fg-dim: #5b6478;
+    --line: #d9deeb;
+    --accent: #b9780a;
+    --accent-ink: #171c2b;
+    --danger: #c23f26;
+    --warn: #b9780a;
+    --info: #0f7a70;
+    --mono-chip: #e9ecf6;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121826;
+      --surface: #182134;
+      --surface-2: #1b2436;
+      --fg: #e7ebf2;
+      --fg-dim: #9aa5b8;
+      --line: #2a3348;
+      --accent: #e8a33d;
+      --accent-ink: #121826;
+      --danger: #e8593d;
+      --warn: #e8a33d;
+      --info: #4fd1c5;
+      --mono-chip: #222c42;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121826;
+    --surface: #182134;
+    --surface-2: #1b2436;
+    --fg: #e7ebf2;
+    --fg-dim: #9aa5b8;
+    --line: #2a3348;
+    --accent: #e8a33d;
+    --accent-ink: #121826;
+    --danger: #e8593d;
+    --warn: #e8a33d;
+    --info: #4fd1c5;
+    --mono-chip: #222c42;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 32px 56px;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+
+  .wrap { max-width: 680px; margin: 0 auto; }
+
+  /* ---------- Masthead ---------- */
+  header.masthead {
+    border-bottom: 2px solid var(--fg);
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  header.masthead h1 {
+    font-size: clamp(1.8rem, 5vw, 2.4rem);
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  header.masthead .date {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.85rem;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .subhead {
+    color: var(--fg-dim);
+    font-size: 0.95rem;
+    margin: 0 0 32px;
+  }
+
+  /* ---------- Section headers ---------- */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 40px 0 16px;
+    color: var(--fg);
+  }
+  .section-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  section.group:first-of-type .section-title { margin-top: 0; }
+
+  .cat-label {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fg-dim);
+    margin: 28px 0 10px;
+  }
+
+  /* ---------- News items ---------- */
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--marker, var(--accent));
+    border-radius: 6px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .item--breach { --marker: var(--danger); }
+  .item--vuln   { --marker: var(--warn); }
+  .item--ai     { --marker: var(--info); }
+
+  .item h3 {
+    font-size: 1rem;
+    margin: 0 0 6px;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-weight: 700;
+  }
+  .item p {
+    margin: 0 0 10px;
+    color: var(--fg-dim);
+    font-size: 0.92rem;
+  }
+  .item a {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.78rem;
+    color: var(--marker, var(--accent));
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    word-break: break-word;
+  }
+  .item a:hover { opacity: 0.75; }
+
+  /* ---------- Beginner pick ---------- */
+  .feature {
+    margin-top: 48px;
+    border: 2px dashed var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    background: var(--surface-2);
+  }
+  .feature .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent-ink);
+    background: var(--accent);
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .feature h2 {
+    font-size: 1.4rem;
+    margin: 0 0 4px;
+  }
+  .feature .chip {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    color: var(--fg-dim);
+    background: var(--mono-chip);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 16px;
+  }
+  .feature p {
+    margin: 0 0 12px;
+    font-size: 0.97rem;
+  }
+  .feature p:last-child { margin-bottom: 0; }
+  .feature .why {
+    border-top: 1px solid var(--line);
+    margin-top: 16px;
+    padding-top: 14px;
+    font-size: 0.9rem;
+    color: var(--fg-dim);
+  }
+  .feature .why strong { color: var(--fg); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.72rem;
+    color: var(--fg-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 480px) {
+    header.masthead { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<div class="wrap">
+
+  <header class="masthead">
+    <h1>Cybersecurity Digest</h1>
+    <span class="date">November 23, 2026</span>
+  </header>
+  <p class="subhead">What happened in security this week, and one story to learn from &mdash; built for readers getting their footing in cybersecurity.</p>
+
+  <section class="group">
+    <h2 class="section-title">Last 48 Hours</h2>
+
+    <p class="cat-label">Breaches &amp; Incidents</p>
+
+    <article class="item item--breach">
+      <h3>Supply-chain attack on Optimizely planted card-stealing code on BBC, CNN, Zoom and 175+ other sites</h3>
+      <p>Attackers exploited a flaw in Optimizely's Experimentation platform to inject malicious JavaScript into customer projects, including those run by the BBC, CNN, Zoom, Salesforce and GitLab. Because the script loaded from Optimizely's own trusted CDN, visitors' browsers treated it as legitimate; researchers say it was built for card-skimming and crypto theft. Optimizely has since removed the injected code and secured affected accounts.</p>
+      <a href="https://www.bleepingcomputer.com/news/security/optimizely-supply-chain-attack-delivers-malware-to-cnn-fox-news-bbc-salesforce-sites/" target="_blank" rel="noopener">bleepingcomputer.com &rarr;</a>
+    </article>
+
+    <article class="item item--breach">
+      <h3>European Commission confirms an AI-assisted cyberattack disrupted internal HR systems for 10 days</h3>
+      <p>Brussels confirmed that a cyberattack detected on October 22 knocked out Sysper, its staff HR portal, and MyPMO, its medical reimbursement system, for roughly ten days. Reporting links the intrusion to an AI-powered penetration-testing tool, though the Commission has not officially confirmed which tool was used. It says it has found no evidence yet of a staff-wide data breach.</p>
+      <a href="https://www.theregister.com/2026/11/19/european_commission_scrambles_to_contain_ai_assisted_cyberattack/" target="_blank" rel="noopener">theregister.com &rarr;</a>
+    </article>
+
+    <article class="item item--breach">
+      <h3>Market-research giant Ipsos discloses a breach of an internal system</h3>
+      <p>Ipsos said it is investigating a cybersecurity incident affecting one internal information system and has filed a complaint with authorities. The firm says client operations were not affected and it has not yet confirmed whether any client or employee data was accessed.</p>
+      <a href="https://securityweek.com/market-research-giant-ipsos-investigating-breach-of-internal-system" target="_blank" rel="noopener">securityweek.com &rarr;</a>
+    </article>
+
+    <p class="cat-label">Vulnerabilities &amp; CVEs</p>
+
+    <article class="item item--vuln">
+      <h3>Apache Roller's blog server has a critical, unauthenticated RCE flaw under active attack</h3>
+      <p>CVE-2026-129448 (CVSS 9.8) lets an attacker with no credentials execute code on Roller 4.0.0 through 6.1.4 by abusing its XML-RPC endpoint, which deserializes data before checking whether the caller is logged in. Apache confirmed exploitation in the wild and recommends upgrading to 6.1.6 or later; admins who can't patch immediately can disable the XML-RPC servlet as a stopgap.</p>
+      <a href="https://www.bleepingcomputer.com/news/security/apache-warns-of-roller-rce-vulnerability-exploited-in-attacks" target="_blank" rel="noopener">bleepingcomputer.com &rarr;</a>
+    </article>
+
+    <article class="item item--vuln">
+      <h3>CISA adds two more unauthenticated, CVSS 9.8 remote-code-execution bugs to its exploited list</h3>
+      <p>Flaws in the end-of-life Apache Axis 1.x SOAP engine (CVE-2026-90436) and the REDCap research-data platform (CVE-2026-90817) were added to CISA's Known Exploited Vulnerabilities catalog on November 18, with federal agencies given until November 21 to patch and check for prior compromise. Public proof-of-concept exploit code exists for both.</p>
+      <a href="https://thehackernews.com/2026/11/cisa-warns-of-4-exploited-flaws-linked.html" target="_blank" rel="noopener">thehackernews.com &rarr;</a>
+    </article>
+
+    <p class="cat-label">AI-Driven Security &amp; Patch Guidance</p>
+
+    <article class="item item--ai">
+      <h3>FBI warns criminals are using an AI "agent swarm" tool to reach full network access in under three hours</h3>
+      <p>A FLASH advisory says attackers are abusing ARTEX, an open-source penetration-testing framework, in which six coordinated AI agents turn a plain-language goal into a working intrusion &mdash; planning the attack, running the tools, and chaining the results with no human operator typing commands. The FBI linked it to campaigns including a ConnectWise-related breach of Microsoft 365 tenants and attacks on South Korean banks, and urges victims to preserve logs and report incidents.</p>
+      <a href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/" target="_blank" rel="noopener">bleepingcomputer.com &rarr;</a>
+    </article>
+
+    <article class="item item--ai">
+      <h3>OpenAI launches AI agents that both hunt for vulnerabilities and write the fix</h3>
+      <p>OpenAI's new Daybreak Red Team scans web applications and connected code repositories for weaknesses using coordinated AI agents, while its companion Daybreak Defense Factory traces a flaw to its root cause and drafts a patch for a human developer to review. Both build on GPT-6 Cyber, the cybersecurity-focused model OpenAI gave to vetted security teams earlier this month.</p>
+      <a href="https://letsdatascience.com/news/openai-launches-daybreak-red-team-and-defense-factory-securi-395fbe6e" target="_blank" rel="noopener">letsdatascience.com &rarr;</a>
+    </article>
+
+  </section>
+
+  <section class="feature">
+    <span class="eyebrow">Beginner Pick &middot; Learn the history</span>
+    <h2>The MGM Resorts &amp; Caesars Breach</h2>
+    <span class="chip mono">September 2023 &middot; Social Engineering</span>
+    <p>In September 2023, a loose-knit hacking group known as Scattered Spider broke into MGM Resorts' network not with malware or a software exploit, but with a phone call. Members found an MGM employee's name on LinkedIn, called the company's IT help desk pretending to be that employee, and talked their way into a password reset. That one call gave them a foothold that let them seize control of MGM's identity systems, which cascaded into slot machines, hotel key cards, and payment systems going dark across its casinos for over a week.</p>
+    <p>MGM refused to pay a ransom and estimated the outage cost it over $100 million. Caesars Entertainment, hit by the same group days earlier through a similar help-desk trick, made the opposite call and paid roughly $15 million to keep stolen data from being leaked. Several young members of the group were later arrested across the US and UK.</p>
+    <div class="why">
+      <strong>Why it matters for beginners:</strong> this is the clearest modern proof that the weakest link in security is rarely a server &mdash; it's a person at a help desk under pressure to be helpful. Multi-factor authentication and strict identity-verification steps for account recovery (not just a password reset) are what stop this exact trick, and it's worth noticing that the same "talk your way past the human" method is now being supercharged by the AI tools in this issue's advisories above.
+    </div>
+  </section>
+
+  <footer>
+    Cybersecurity Digest &middot; Automated research digest &middot; Verify details against primary sources before acting
+  </footer>
+
+</div>
