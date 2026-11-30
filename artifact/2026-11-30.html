@@ -1,0 +1,464 @@
+<title>Cybersecurity Digest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --ink: #1b2333;
+    --ink-soft: #4b5468;
+    --ink-faint: #7b8497;
+    --border: #dfe3ea;
+    --accent: #0e7c86;
+    --accent-ink: #0b5f67;
+    --accent-soft: #e3f1f1;
+    --cat-breach: #c2492e;
+    --cat-breach-soft: #f7e7e2;
+    --cat-vuln: #a9762f;
+    --cat-vuln-soft: #f6efe0;
+    --cat-policy: #3557c4;
+    --cat-policy-soft: #e6eafb;
+    --cat-ai: #6a4fb0;
+    --cat-ai-soft: #ece6f8;
+    --pick-bg: #f1ece0;
+    --pick-surface: #f9f6ee;
+    --pick-ink: #3a2e1f;
+    --pick-ink-soft: #6b5c46;
+    --pick-accent: #a9762f;
+    --pick-border: #e1d6bd;
+    --shadow: 0 1px 2px rgba(27,35,51,0.05), 0 8px 20px -12px rgba(27,35,51,0.12);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1420;
+      --surface: #171e2c;
+      --surface-2: #1e2637;
+      --ink: #e4e8f0;
+      --ink-soft: #a7b0c2;
+      --ink-faint: #7c869c;
+      --border: #2a3346;
+      --accent: #35b4be;
+      --accent-ink: #7fd6de;
+      --accent-soft: #16333a;
+      --cat-breach: #e0725a;
+      --cat-breach-soft: #34211d;
+      --cat-vuln: #e0b65c;
+      --cat-vuln-soft: #332a19;
+      --cat-policy: #7c97f0;
+      --cat-policy-soft: #1c2440;
+      --cat-ai: #b49ae8;
+      --cat-ai-soft: #241f38;
+      --pick-bg: #1a1710;
+      --pick-surface: #201b13;
+      --pick-ink: #ede3d0;
+      --pick-ink-soft: #b8a988;
+      --pick-accent: #d4a24c;
+      --pick-border: #3a3121;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f1420;
+    --surface: #171e2c;
+    --surface-2: #1e2637;
+    --ink: #e4e8f0;
+    --ink-soft: #a7b0c2;
+    --ink-faint: #7c869c;
+    --border: #2a3346;
+    --accent: #35b4be;
+    --accent-ink: #7fd6de;
+    --accent-soft: #16333a;
+    --cat-breach: #e0725a;
+    --cat-breach-soft: #34211d;
+    --cat-vuln: #e0b65c;
+    --cat-vuln-soft: #332a19;
+    --cat-policy: #7c97f0;
+    --cat-policy-soft: #1c2440;
+    --cat-ai: #b49ae8;
+    --cat-ai-soft: #241f38;
+    --pick-bg: #1a1710;
+    --pick-surface: #201b13;
+    --pick-ink: #ede3d0;
+    --pick-ink-soft: #b8a988;
+    --pick-accent: #d4a24c;
+    --pick-border: #3a3121;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .item { transition: border-color 0.15s ease, transform 0.15s ease; }
+    .item:hover { transform: translateY(-1px); }
+  }
+
+  a { color: var(--accent-ink); }
+  a:focus-visible, .item a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding-block: 0 72px;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  header.masthead {
+    padding: 44px 0 28px;
+    border-bottom: 3px solid var(--ink);
+    margin-bottom: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .masthead-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 2.7rem);
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0;
+    line-height: 1.02;
+  }
+
+  .masthead-title span {
+    color: var(--accent-ink);
+  }
+
+  .masthead-meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    text-align: right;
+    line-height: 1.7;
+  }
+
+  .masthead-meta .date {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+    max-width: 62ch;
+    margin: 0 0 40px;
+  }
+
+  section.block { margin-bottom: 48px; }
+
+  .block-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .block-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  h2.block-title {
+    font-family: "Archivo", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    margin: 0;
+    letter-spacing: -0.005em;
+  }
+
+  .block-sub {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin-left: auto;
+  }
+
+  .category-group { margin-bottom: 26px; }
+  .category-group:last-child { margin-bottom: 0; }
+
+  .category-label {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .category-label .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
+  }
+
+  .cat-breach .dot { background: var(--cat-breach); }
+  .cat-breach .category-label { color: var(--cat-breach); }
+  .cat-vuln .dot { background: var(--cat-vuln); }
+  .cat-vuln .category-label { color: var(--cat-vuln); }
+  .cat-policy .dot { background: var(--cat-policy); }
+  .cat-policy .category-label { color: var(--cat-policy); }
+  .cat-ai .dot { background: var(--cat-ai); }
+  .cat-ai .category-label { color: var(--cat-ai); }
+
+  .items { display: flex; flex-direction: column; gap: 10px; }
+
+  .item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+
+  .cat-breach .item { border-left-color: var(--cat-breach); }
+  .cat-vuln .item { border-left-color: var(--cat-vuln); }
+  .cat-policy .item { border-left-color: var(--cat-policy); }
+  .cat-ai .item { border-left-color: var(--cat-ai); }
+
+  .item h3 {
+    font-family: "Archivo", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    line-height: 1.3;
+  }
+
+  .item p {
+    margin: 0 0 8px;
+    color: var(--ink-soft);
+    font-size: 0.94rem;
+  }
+
+  .item .src {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.74rem;
+    text-decoration: none;
+    color: var(--accent-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .item .src:hover { text-decoration: underline; }
+
+  .caveat {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    margin: 2px 0 0;
+  }
+
+  /* Beginner pick */
+  .pick {
+    background: var(--pick-bg);
+    border: 1px solid var(--pick-border);
+    border-radius: 10px;
+    padding: 30px 30px 28px;
+    color: var(--pick-ink);
+    box-shadow: var(--shadow);
+  }
+
+  .pick-eyebrow {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--pick-accent);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .pick-eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--pick-accent);
+  }
+
+  .pick h2 {
+    font-family: "Archivo", sans-serif;
+    font-weight: 800;
+    font-size: 1.7rem;
+    margin: 0 0 4px;
+    color: var(--pick-ink);
+    text-wrap: balance;
+  }
+
+  .pick .pick-when {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.76rem;
+    color: var(--pick-ink-soft);
+    margin: 0 0 18px;
+  }
+
+  .pick p {
+    margin: 0 0 14px;
+    font-size: 1rem;
+    color: var(--pick-ink);
+  }
+  .pick p:last-of-type { margin-bottom: 0; }
+
+  .pick .why {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--pick-border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.78rem;
+    color: var(--pick-ink-soft);
+    line-height: 1.6;
+  }
+  .pick .why strong { color: var(--pick-accent); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 0.72rem;
+    color: var(--ink-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    header.masthead { align-items: flex-start; }
+    .masthead-meta { text-align: left; }
+    .block-sub { display: none; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <h1 class="masthead-title">Cybersecurity<br><span>Digest</span></h1>
+    <div class="masthead-meta">
+      <div class="date">Monday, November 30, 2026</div>
+      <div>Issue for beginners &amp; the security-curious</div>
+    </div>
+  </header>
+
+  <p class="intro">What broke, what's being patched, and what's worth learning from the last several days in security &mdash; plus one story from the archives for readers still building their footing.</p>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-eyebrow">Briefing</span>
+      <h2 class="block-title">Last 48 Hours</h2>
+      <span class="block-sub">7 items &middot; Nov 24&ndash;29</span>
+    </div>
+
+    <div class="category-group cat-breach">
+      <p class="category-label"><span class="dot"></span>Breaches &amp; Incidents</p>
+      <div class="items">
+        <div class="item">
+          <h3>Wolters Kluwer investigates possible breach after ransomware gang's leak-site claim</h3>
+          <p>Information-services giant Wolters Kluwer confirmed on November 27 that it is "investigating a potential incident with urgency" after the Direwolf extortion group posted it to their dark-web leak site, claiming roughly 17.92 TB of stolen data including source code and customer profiles. The company has not confirmed the gang's claims or scope.</p>
+          <a class="src" href="https://www.cyberdaily.au/security/14509-exclusive-wolters-kluwer-investigating-potential-cyber-incident-following-ransomware-claims">cyberdaily.au &rarr;</a>
+          <p class="caveat">Unconfirmed by the victim &mdash; based on the gang's own leak-site claim.</p>
+        </div>
+        <div class="item">
+          <h3>Extortion group claims it stole confidential Nvidia chip blueprints via a supplier</h3>
+          <p>The "Gentlemen" ransomware/extortion group says it obtained confidential design documents for Nvidia's upcoming Rubin and Vera chip platforms by breaching one of Nvidia's suppliers, and is now auctioning the files on its leak site. Nvidia has not confirmed the breach or the authenticity of the documents.</p>
+          <a class="src" href="https://breachnews.com/ransomware/nvidia-the-gentlemen-ransomware-leak-claim/">breachnews.com &rarr;</a>
+          <p class="caveat">Unconfirmed by the victim &mdash; based on the gang's own leak-site claim.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-group cat-vuln">
+      <p class="category-label"><span class="dot"></span>Vulnerabilities &amp; CVEs</p>
+      <div class="items">
+        <div class="item">
+          <h3>Unauthenticated RCE in a widely used ASP.NET anti-CSRF library is being exploited now</h3>
+          <p>CVE-2026-131914 (CVSS 9.3) is a deserialization flaw in Idunno.AntiCsrf, an ASP.NET anti-cross-site-request-forgery library, that lets a remote attacker with no credentials execute code via object injection. CISA added it to its Known Exploited Vulnerabilities catalog on November 24 with a November 27 federal patch deadline &mdash; the clock has already run out for agencies that haven't updated.</p>
+          <a class="src" href="https://thehackernews.com/2026/11/hackers-exploit-critical-aspnet-anti.html">thehackernews.com &rarr;</a>
+        </div>
+        <div class="item">
+          <h3>Drupal patches a critical installer flaw that can hand over a whole site</h3>
+          <p>CVE-2026-132165 lets a remote attacker call Drupal's install.php under certain conditions to re-trigger installation and gain code execution on the site. Drupal shipped a fix on November 18 (advisory SA-CORE-2026-017), and CISA added the flaw to its KEV catalog on November 24 &mdash; evidence it's now being actively exploited. The bug was originally found by Anthropic's OSS vulnerability scanner.</p>
+          <a class="src" href="https://thehackernews.com/2026/11/drupal-patches-critical-installer-flaw.html">thehackernews.com &rarr;</a>
+        </div>
+        <div class="item">
+          <h3>Critical VMware vCenter auth-bypass bug has no workaround &mdash; patch is the only fix</h3>
+          <p>CVE-2026-123890, a critical authentication-bypass flaw in VMware vCenter Server rated CVSS 9.8, lets an attacker skip login entirely on affected builds. Broadcom says there is no mitigation short of installing the update, and vCenter's Quick Patch tool can't apply it &mdash; admins need to go through the standard upgrade path on 8.0 and 9.x branches.</p>
+          <a class="src" href="https://thehackernews.com/2026/11/critical-vmware-vcenter-flaw-cvss-98.html">thehackernews.com &rarr;</a>
+        </div>
+        <div class="item">
+          <h3>Public exploit code is circulating for a critical Puppet Server RCE, deadline looms</h3>
+          <p>CVE-2026-115731 is a deserialization flaw in how Puppet Enterprise and Puppet Core process agent reports, letting an attacker achieve remote code execution; a working proof-of-concept is already public. CISA added it to its KEV catalog on November 17 and gave federal agencies until December 1 to patch &mdash; anyone running Puppet Server should treat that deadline as their own.</p>
+          <a class="src" href="https://thehackernews.com/2026/11/hackers-exploiting-critical-puppet-rce.html">thehackernews.com &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="category-group cat-ai">
+      <p class="category-label"><span class="dot"></span>Industry &amp; AI-Driven Tools</p>
+      <div class="items">
+        <div class="item">
+          <h3>OpenAI launches Daybreak security tools that find bugs and draft their own fixes</h3>
+          <p>OpenAI's new Daybreak platform ships two tools: Daybreak Red Team, which uses coordinated AI agents to probe a web app's source code for attack paths, and Defense Factory, which traces a found weakness back to its root cause and drafts a patch for a human developer to review. It's part of a broader wave of vendors (Microsoft, Google, Anthropic-tooling-adjacent projects) racing to put AI agents on both sides of the offense/defense line.</p>
+          <a class="src" href="https://fortune.com/2026/11/05/openai-debuts-new-cybersecurity-focused-ai-model-amid-growing-alarm-about-ai-driven-cyber-attacks/">fortune.com &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="block-head">
+      <span class="block-eyebrow">From the archives</span>
+      <h2 class="block-title">Beginner Pick</h2>
+    </div>
+
+    <div class="pick">
+      <p class="pick-eyebrow">Not breaking news &mdash; a foundational story worth knowing</p>
+      <h2>The MGM Resorts &amp; Caesars Casino Hacks</h2>
+      <p class="pick-when">September 2023</p>
+      <p>In September 2023, a loosely organized group of mostly young, English-speaking hackers known as Scattered Spider took down two of the biggest names in Las Vegas &mdash; without writing a single line of exploit code to break in. For MGM Resorts, they found an employee's profile on LinkedIn, then called the company's IT help desk pretending to be that employee. In about ten minutes on the phone, they talked their way into a password reset that gave them a foothold inside MGM's network.</p>
+      <p>From there they moved laterally until they could deploy ransomware, eventually encrypting over 100 virtual servers. MGM's slot machines, hotel room keys, and payment systems stopped working for days, and the company estimated the damage at over $100 million. Caesars, hit by the same group around the same time through a breached IT vendor, chose a different path: it paid a reported $15 million ransom rather than risk the same shutdown, and still had customer loyalty-program data &mdash; including driver's license and Social Security numbers &mdash; stolen in the process.</p>
+      <p>It's one of the clearest beginner lessons in all of security: the weakest link usually isn't a server or a piece of code, it's a person on the phone who wants to be helpful. No firewall or antivirus stops a convincing phone call. That's why "social engineering" training for help-desk staff and strict identity verification before any password reset are now treated as basic hygiene, not optional extras.</p>
+      <div class="why">
+        <strong>Why we picked it now:</strong> This issue's Wolters Kluwer and Nvidia items are both leak-site claims still being investigated &mdash; a reminder that the first hours after a claimed breach are usually confusion, not confirmation. MGM and Caesars show how that confusion starts: with one phone call that nobody double-checked.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Cybersecurity Digest &middot; automated research digest, verify before acting on any advisory</span>
+    <span>Issue: 2026-11-30</span>
+  </footer>
+
+</div>
