@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cybersecurity Digest — December 7, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fg: #141b24;
+  --muted: #5b6676;
+  --line: #dde3e9;
+  --accent: #0e7c86;
+  --accent-fg: #ffffff;
+  --warn: #b5590f;
+  --chip-bg: #e7eef0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1620;
+    --surface: #161f2c;
+    --fg: #e8edf3;
+    --muted: #96a3b4;
+    --line: #273445;
+    --accent: #4fd1dd;
+    --accent-fg: #0a1a1c;
+    --warn: #e8a33d;
+    --chip-bg: #1d2a3a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1620;
+  --surface: #161f2c;
+  --fg: #e8edf3;
+  --muted: #96a3b4;
+  --line: #273445;
+  --accent: #4fd1dd;
+  --accent-fg: #0a1a1c;
+  --warn: #e8a33d;
+  --chip-bg: #1d2a3a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  padding-block: 0 48px;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; margin: 0; }
+
+header.masthead {
+  padding-block: 2.5rem 2rem;
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+header.masthead .inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+header.masthead h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+header.masthead .issue-date { font-size: .95rem; opacity: .9; }
+header.masthead .lede { margin-top: .6rem; max-width: 54ch; font-size: .98rem; opacity: .95; }
+
+section { margin-top: 2.4rem; }
+section > h2 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  flex-wrap: wrap;
+}
+section > h2 .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+section > p.section-note {
+  margin: .5rem 0 1.2rem;
+  color: var(--muted);
+  font-size: .92rem;
+  max-width: 58ch;
+}
+
+.category-group { margin-top: 1.6rem; }
+.category-group:first-of-type { margin-top: 1rem; }
+.category-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .76rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .7rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.category-label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin-bottom: .8rem;
+}
+.card h3 { font-size: 1.05rem; margin-bottom: .4rem; min-width: 0; }
+.card p { margin: 0 0 .6rem; color: var(--fg); font-size: .95rem; }
+.card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+  align-items: center;
+  margin-bottom: .55rem;
+}
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip.date { color: var(--accent); }
+.card a.source {
+  font-size: .88rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+.card a.source:hover { border-bottom-color: var(--accent); }
+.card a.source::after { content: " \2197"; }
+
+.beginner {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--warn);
+  border-radius: 10px;
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+.beginner .kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: .5rem;
+  display: block;
+}
+.beginner h3 { font-size: 1.3rem; margin-bottom: .7rem; }
+.beginner p { margin: 0 0 .7rem; font-size: .97rem; }
+.beginner p:last-child { margin-bottom: 0; }
+.beginner .why {
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.beginner .why strong { color: var(--fg); }
+
+footer {
+  margin-top: 2.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <span class="eyebrow">Cybersecurity Digest</span>
+    <h1>Cybersecurity Digest</h1>
+    <div class="issue-date">Issue date: December 7, 2026</div>
+    <p class="lede">A roundup of the stories shaping cybersecurity right now, plus one story from recent history to help build your foundations.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="recent">
+    <h2>Recent Developments <span class="tag">Breaches · CVEs · Policy · AI</span></h2>
+    <p class="section-note">Coverage below is drawn from reporting and advisories published in the past two to three weeks — the freshest, best-verified items available at publication time. Dates are noted on each item.</p>
+
+    <div class="category-group">
+      <p class="category-label">Breaches &amp; Incidents</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Updated Dec 3</span><span class="chip">EdTech</span></div>
+        <h3>Turnitin confirms breach of customer-facing systems</h3>
+        <p>Attackers accessed Turnitin's Similarity, SimCheck, iThenticate and Feedback Studio systems between October 1 and November 23. The company says exposure is currently limited to names and email addresses, with no evidence student submissions were accessed; formal notices to affected institutions are due by December 14.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/turnitin-confirms-student-data-exposed-in-education-platform-breach" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Late Nov</span><span class="chip">DNS provider</span></div>
+        <h3>easyDNS breach exposes customer data and AWS keys</h3>
+        <p>Attackers got into the Canadian DNS provider's AWS account and accessed personal information, AWS keys tied to its Route 53 integration, and password hashes for roughly 29,000 easyMail mailboxes. Full card numbers and control-panel passwords were not taken; affected customers are being forced to reset credentials.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Disclosed Nov</span><span class="chip">Healthcare</span></div>
+        <h3>Boston Scientific discloses breach tied to voice-phishing attack</h3>
+        <p>A vishing (voice-phishing) attack in May let attackers into cloud business applications and download data on roughly 118,000–178,000 people, including contact details, device serial numbers, and for a smaller group, Social Security and financial information. Clinical device and remote-monitoring data was not affected.</p>
+        <a class="source" href="https://securityweek.com/boston-scientific-data-breach-exposes-177000-people" target="_blank" rel="noopener">SecurityWeek</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Vulnerabilities &amp; CVEs</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Dec 1</span><span class="chip">CISA KEV</span></div>
+        <h3>CISA adds actively exploited HFS flaw to its Known Exploited Vulnerabilities catalog</h3>
+        <p>CISA flagged CVE-2026-61500, a critical flaw in HFS (HTTP File Server), as actively exploited and gave federal civilian agencies until December 3 to patch. Any organization running HFS internet-facing should treat this as a priority patch, not just a federal one.</p>
+        <a class="source" href="https://bleepingcomputer.com/news/security/cisa-orders-feds-to-patch-critical-hfs-flaw-exploited-in-attacks-by-thursday" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Industry &amp; Policy</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Nov 27</span><span class="chip">Government / Cloud</span></div>
+        <h3>Reported breach of U.S. Air Force's Cloud One platform</h3>
+        <p>Reuters reported that hackers exploited a software vulnerability to reach the control plane of Cloud One, the Air Force's cloud platform supporting roughly 750,000 users and hundreds of onboarded systems. The Air Force paused new application migrations while it investigates; a former Air Force software chief pointed to an unpatched development pipeline as a likely cause.</p>
+        <a class="source" href="https://bleepingcomputer.com/news/security/us-air-force-cloud-platform-reportedly-hacked-in-latest-federal-breach" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">FBI alert Nov 13</span><span class="chip">AI-enabled crime</span></div>
+        <h3>FBI warns criminals are weaponizing an AI hacking framework called ARTEX</h3>
+        <p>The FBI issued a flash alert warning that ARTEX, originally an open-source AI penetration-testing framework, is being used to automate attacks from reconnaissance through data theft across finance, government, healthcare, and other sectors since at least August. Reported victims include a breach tied to IT vendor ConnectWise and South Korean banks.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/fbi-warns-artex-ai-hacking-tool-is-powering-global-cyberattacks/" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Defensive &amp; AI-Driven Tools</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Nov</span><span class="chip">AI defense</span></div>
+        <h3>OpenAI launches Daybreak, a two-sided AI security platform</h3>
+        <p>OpenAI released Daybreak Red Team, which probes web applications for weaknesses, and Daybreak Defense Factory, which drafts patches for developers to review — paired with a new model, GPT-5.6-Cyber, available at OpenAI's top access tier. It's a notable example of AI being pitched for both finding and fixing vulnerabilities, not just exploiting them.</p>
+        <a class="source" href="https://decrypt.co/367506/openai-launches-daybreak-ai-cybersecurity" target="_blank" rel="noopener">Decrypt</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="beginner">
+    <h2>Beginner Pick <span class="tag">Learn the foundations</span></h2>
+    <p class="section-note">Not breaking news — a well-documented case from recent years that teaches a core lesson every newcomer to security should know.</p>
+
+    <div class="beginner">
+      <span class="kicker">Case study · 2023</span>
+      <h3>The MGM Resorts hack: how a phone call took down a casino giant</h3>
+      <p>In September 2023, a group known as Scattered Spider took down MGM Resorts' computer systems for over a week — disabling slot machines, digital room keys, and payment systems across its Las Vegas properties. They didn't break any encryption or write custom malware to get in. Instead, they called MGM's IT help desk, impersonated an employee using information scraped from LinkedIn, and talked their way into a password reset.</p>
+      <p>That single phone call — a technique called "vishing," or voice phishing — gave them a foothold that let them escalate access across the network and eventually deploy ransomware. MGM reportedly refused to pay the ransom and estimated the disruption cost the company over $100 million. A rival casino operator, Caesars Entertainment, was hit by the same group around the same time and reportedly did pay.</p>
+      <p>The lesson for anyone starting out in security: the weakest link is rarely the cryptography — it's the human process around it. Help desks, password resets, and "verify your identity" calls are prime targets because they're designed to be helpful, not suspicious. This is also why multi-factor authentication and strict identity-verification procedures for support staff matter so much; they add a second checkpoint a confident phone call alone can't talk its way past.</p>
+      <p class="why"><strong>Why it matters:</strong> MGM/Caesars is one of the clearest, most-cited examples of "social engineering" beating technical defenses outright, and it's a useful lens for reading today's breach headlines — including this issue's Boston Scientific story, which also started with a phone-based social engineering attack.</p>
+    </div>
+  </section>
+
+  <footer>
+    Cybersecurity Digest is an automated roundup generated for research and awareness purposes. Always verify critical details against the linked primary sources before acting on them.
+  </footer>
+
+</div>
+</body>
+</html>
