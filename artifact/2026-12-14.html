@@ -1,0 +1,327 @@
+<!doctype html>
+<title>Cybersecurity Digest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Cybersecurity Digest for December 14, 2026: a newsletter-style page with a teal masthead, grouped news cards covering breaches, CVEs, policy and AI security tools from the past two weeks, plus a 'Beginner Pick' feature explaining the 2021 Log4Shell vulnerability for newcomers to security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: single-column newsletter, header band, grouped story cards, closing beginner feature */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fg: #141b24;
+  --muted: #5b6676;
+  --line: #dde3e9;
+  --accent: #0e7c86;
+  --accent-fg: #ffffff;
+  --warn: #b5590f;
+  --chip-bg: #e7eef0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1620;
+    --surface: #161f2c;
+    --fg: #e8edf3;
+    --muted: #96a3b4;
+    --line: #273445;
+    --accent: #4fd1dd;
+    --accent-fg: #0a1a1c;
+    --warn: #e8a33d;
+    --chip-bg: #1d2a3a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1620;
+  --surface: #161f2c;
+  --fg: #e8edf3;
+  --muted: #96a3b4;
+  --line: #273445;
+  --accent: #4fd1dd;
+  --accent-fg: #0a1a1c;
+  --warn: #e8a33d;
+  --chip-bg: #1d2a3a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; margin: 0; }
+
+header.masthead {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 2rem;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent) 100%);
+  color: var(--accent-fg);
+}
+header.masthead .inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+header.masthead h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+header.masthead .issue-date {
+  font-size: .95rem;
+  opacity: .9;
+}
+header.masthead .lede {
+  margin-top: .6rem;
+  max-width: 54ch;
+  font-size: .98rem;
+  opacity: .95;
+}
+
+section { margin-top: 2.4rem; }
+section > h2 {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+}
+section > h2 .tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  color: var(--muted);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+section > p.section-note {
+  margin: .5rem 0 1.2rem;
+  color: var(--muted);
+  font-size: .92rem;
+  max-width: 58ch;
+}
+
+.category-group { margin-top: 1.6rem; }
+.category-group:first-of-type { margin-top: 1rem; }
+.category-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .76rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 .7rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.category-label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  margin-bottom: .8rem;
+}
+.card h3 {
+  font-size: 1.05rem;
+  margin-bottom: .4rem;
+  min-width: 0;
+}
+.card p {
+  margin: 0 0 .6rem;
+  color: var(--fg);
+  font-size: .95rem;
+}
+.card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+  align-items: center;
+  margin-bottom: .55rem;
+}
+.chip {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  background: var(--chip-bg);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.chip.date { color: var(--accent); }
+.card a.source {
+  font-size: .88rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+.card a.source:hover { border-bottom-color: var(--accent); }
+.card a.source::after { content: " \2197"; }
+
+.beginner {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--warn);
+  border-radius: 10px;
+  padding: 1.3rem 1.3rem 1.4rem;
+}
+.beginner .kicker {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .72rem;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: var(--warn);
+  margin-bottom: .5rem;
+  display: block;
+}
+.beginner h3 { font-size: 1.3rem; margin-bottom: .7rem; }
+.beginner p { margin: 0 0 .7rem; font-size: .97rem; }
+.beginner p:last-child { margin-bottom: 0; }
+.beginner .why {
+  margin-top: .9rem;
+  padding-top: .9rem;
+  border-top: 1px dashed var(--line);
+  color: var(--muted);
+  font-size: .9rem;
+}
+.beginner .why strong { color: var(--fg); }
+
+footer {
+  margin-top: 2.6rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+}
+</style>
+
+<header class="masthead">
+  <div class="inner">
+    <span class="eyebrow">Cybersecurity Digest</span>
+    <h1>Cybersecurity Digest</h1>
+    <div class="issue-date">Issue date: December 14, 2026</div>
+    <p class="lede">A roundup of the stories shaping cybersecurity right now, plus one story from recent history to help build your foundations.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section id="recent">
+    <h2>Recent Developments <span class="tag">Breaches · CVEs · Policy · AI</span></h2>
+    <p class="section-note">Coverage below is drawn from reporting and advisories published over roughly the past one to two weeks — the freshest, best-verified items available at publication time. Dates are noted on each item.</p>
+
+    <div class="category-group">
+      <p class="category-label">Breaches &amp; Incidents</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Dec 8</span><span class="chip">Postal / Logistics</span></div>
+        <h3>Australia Post discloses breach affecting ~5.3 million people</h3>
+        <p>Australia's national postal service confirmed a breach exposing names, postal addresses and email addresses for roughly 5 million customers, plus records for 335,000 current and former staff. No payment card or banking details were involved; the company is warning affected customers to watch for phishing attempts that use the leaked details.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/australia-post-discloses-data-breach-affecting-5-million-customers" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Early Dec</span><span class="chip">AI-assisted intrusion</span></div>
+        <h3>Microsoft ties AI-assisted attack to a 13-minute ISP breach</h3>
+        <p>Microsoft Threat Intelligence reported that attackers using an AI-native offensive tool called CyberStrikeAI planted web shells on three servers at an unnamed internet service provider within 13 minutes of first access, then queried subscriber records including names, addresses and equipment IDs. Microsoft says AI assisted the operation but stops short of calling it fully autonomous.</p>
+        <a class="source" href="https://www.darkreading.com/vulnerabilities-threats/fast-but-noisy-cyberstrikeai-attack-isp" target="_blank" rel="noopener">Dark Reading</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Vulnerabilities &amp; CVEs</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Dec 8</span><span class="chip">Patch Tuesday</span></div>
+        <h3>Microsoft's December Patch Tuesday fixes 1,300+ flaws, two exploited zero-days</h3>
+        <p>December's release addressed roughly 1,329 vulnerabilities, over 100 rated critical, including two under active exploitation: a critical Azure API Management flaw (CVE-2026-139934) and the Exchange Server spoofing bug below. It was Microsoft's second-largest Patch Tuesday of the year.</p>
+        <a class="source" href="https://blog.qualys.com/vulnerabilities-threat-research/2026/12/08/microsoft-patch-tuesday-december-2026-security-update-review" target="_blank" rel="noopener">Qualys</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">KEV added Dec 7</span><span class="chip">CVE-2026-145693</span></div>
+        <h3>Exchange Server zero-day exploited before a patch existed</h3>
+        <p>CISA added this Outlook Web Access spoofing flaw (CVSS 9.3) to its Known Exploited Vulnerabilities catalog after confirming active exploitation, ahead of Microsoft shipping a fix. Microsoft re-applied the mitigation originally built for an earlier Exchange bug, and the Exchange Emergency Mitigation Service applies it automatically on supported servers.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">KEV added Dec 9</span><span class="chip">CVE-2026-131530</span></div>
+        <h3>Cisco Secure Email Gateway flaw added to CISA's exploited list</h3>
+        <p>CISA confirmed in-the-wild exploitation of this Cisco Secure Email Gateway vulnerability and gave federal civilian agencies until December 12 to patch, alongside other actively exploited flaws in Microsoft .NET Framework and F5 BIG-IP APM. Any organization running the affected gateway should prioritize this patch regardless of the federal deadline.</p>
+        <a class="source" href="https://securityaffairs.com/205132/security/u-s-cisa-adds-whatsapp-linux-kernel-microsoft-net-framework-f5-and-cisco-secure-email-gateway-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Industry &amp; Policy</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Launched Dec 1</span><span class="chip">FBI / CISA</span></div>
+        <h3>FBI launches 90-day "Countershift" push against AI-enabled attacks</h3>
+        <p>All 55 FBI field offices are running a campaign through March 1, 2027, to help organizations counter AI-enabled cyberattacks, supported by CISA and the NSA. CISA separately said it has "observed and responded to numerous incidents" involving AI-driven attack tools across federal, state, local and critical-infrastructure targets.</p>
+        <a class="source" href="https://www.axios.com/2026/11/30/fbi-program-ai-cyberattacks" target="_blank" rel="noopener">Axios</a>
+      </div>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Dec 5</span><span class="chip">AI research</span></div>
+        <h3>OpenAI and Anthropic jointly disclose internet cryptography weaknesses</h3>
+        <p>Both companies said researchers separately found weaknesses in some widely used internet cryptography while testing unreleased AI models, and reported the findings to the U.S. government. They say the issues don't affect NIST's post-quantum standards and pose no immediate threat to the public, but both are accelerating their own transition to post-quantum cryptography.</p>
+        <a class="source" href="https://www.bleepingcomputer.com/news/security/anthropic-openai-confirm-flaws-in-cryptography-securing-the-internet" target="_blank" rel="noopener">BleepingComputer</a>
+      </div>
+    </div>
+
+    <div class="category-group">
+      <p class="category-label">Defensive &amp; AI-Driven Tools</p>
+
+      <div class="card">
+        <div class="meta"><span class="chip date">Dec 9</span><span class="chip">AI defense</span></div>
+        <h3>Zscaler launches AI agent security suite with "Agent Time Machine"</h3>
+        <p>Zscaler's new tools let security teams discover AI agents running in their environment and replay exactly what an agent did over the past seven days. The release also folds in frontier AI models for risk scoring and bundles a dedicated endpoint-AI security product moving from preview to general availability — part of a broader industry push to treat AI agents as identities that need their own monitoring.</p>
+        <a class="source" href="https://www.helpnetsecurity.com/2026/12/09/zscaler-ai-security-innovations" target="_blank" rel="noopener">Help Net Security</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="beginner">
+    <h2>Beginner Pick <span class="tag">Learn the foundations</span></h2>
+    <p class="section-note">Not breaking news — a well-documented case from recent years that teaches a core lesson every newcomer to security should know.</p>
+
+    <div class="beginner">
+      <span class="kicker">Case study · December 2021</span>
+      <h3>Log4Shell: the vulnerability hiding in almost everything</h3>
+      <p>In December 2021, security researchers disclosed a flaw in Log4j, a small logging tool that quietly ran inside an enormous share of the world's software — web apps, games, cloud platforms, even corporate security products. The bug, nicknamed Log4Shell, let an attacker take full control of a server just by getting it to log one specially crafted line of text, something as simple as a chat message or a username. It scored the maximum possible severity rating, 10 out of 10.</p>
+      <p>What made it so dangerous wasn't that Log4j itself was famous — almost nobody outside development teams had heard of it — but that it was buried many layers deep inside other software as a dependency, a piece of code one program borrows from another. Within days, security teams everywhere were scrambling just to find out whether they even used it, since it was often hidden inside products built by someone else entirely.</p>
+      <p>Attackers began mass-scanning the internet for vulnerable systems within hours of disclosure, and exploitation attempts were recorded even in places as unexpected as Minecraft game servers, since the game used Log4j for chat logging. Years later, Log4Shell is still cited as the textbook example of "supply chain" or "dependency" risk in software.</p>
+      <p class="why"><strong>Why it matters:</strong> Log4Shell taught the industry that your security depends not just on the code you write, but on every piece of code you borrow — and that a tiny, obscure component can become a global emergency overnight. It's a big part of why "software bill of materials" (a list of every component inside an app) has become a standard ask in security today.</p>
+    </div>
+  </section>
+
+  <footer>
+    Cybersecurity Digest is an automated roundup generated for research and awareness purposes. Always verify critical details against the linked primary sources before acting on them.
+  </footer>
+
+</div>
