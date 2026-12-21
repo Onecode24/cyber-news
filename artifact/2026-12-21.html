@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cybersecurity Digest</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:search" content="Cybersecurity Digest for December 21, 2026: a newsletter-style page with a teal masthead and grouped story cards covering the last 48 hours in breaches, CVEs, policy and AI security tools, plus a 'Beginner Pick' feature explaining the 2024 xz Utils backdoor for newcomers to security.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* layout: single-column newsletter, teal header band, grouped story cards by category, closing beginner feature */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --fg: #141b24;
+  --muted: #5b6676;
+  --line: #dde3e9;
+  --accent: #0e7c86;
+  --accent-fg: #ffffff;
+  --accent-soft: #e7f1f1;
+  --warn: #b5590f;
+  --chip-bg: #e7eef0;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1620;
+    --surface: #161f2c;
+    --fg: #e8edf3;
+    --muted: #96a3b4;
+    --line: #273445;
+    --accent: #4fd1dd;
+    --accent-fg: #0a1a1c;
+    --accent-soft: #163239;
+    --warn: #e8a33d;
+    --chip-bg: #1d2a3a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1620;
+  --surface: #161f2c;
+  --fg: #e8edf3;
+  --muted: #96a3b4;
+  --line: #273445;
+  --accent: #4fd1dd;
+  --accent-fg: #0a1a1c;
+  --accent-soft: #163239;
+  --warn: #e8a33d;
+  --chip-bg: #1d2a3a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; text-wrap: balance; margin: 0; }
+.wrap {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+
+header.masthead {
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 2rem;
+  background: linear-gradient(135deg, var(--accent) 0%, #0a5962 100%);
+  color: var(--accent-fg);
+}
+header.masthead .inner {
+  max-width: 700px;
+  margin: 0 auto;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+header.masthead .eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .78rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .85;
+}
+header.masthead h1 {
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+header.masthead .date {
+  font-size: 1rem;
+  opacity: .92;
+  font-weight: 500;
+}
+header.masthead .tagline {
+  font-size: .92rem;
+  opacity: .85;
+  max-width: 54ch;
+}
+
+section.intro {
+  padding-top: 1.75rem;
+  color: var(--muted);
+  font-size: .95rem;
+}
+
+section.group {
+  margin-top: 2.25rem;
+}
+section.group h2 {
+  font-size: 1.3rem;
+  display: flex;
+  align-items: baseline;
+  gap: .6rem;
+  margin-bottom: 1rem;
+  padding-bottom: .6rem;
+  border-bottom: 2px solid var(--accent);
+}
+section.group h2 .count {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .8rem;
+  font-weight: 500;
+  color: var(--muted);
+  border: none;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: .85rem;
+}
+.card h3 {
+  font-size: 1.04rem;
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+.card p {
+  margin: 0 0 .6rem 0;
+  color: var(--fg);
+}
+.card .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: .55rem;
+}
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .7rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  background: var(--chip-bg);
+  color: var(--muted);
+  padding: .22rem .5rem;
+  border-radius: 999px;
+}
+.tag.severity {
+  background: var(--warn);
+  color: #fff;
+}
+.card a.source {
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+}
+.card a.source:hover { text-decoration: underline; }
+
+section.beginner {
+  margin-top: 2.75rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  border-radius: 16px;
+  padding: 1.6rem 1.5rem;
+}
+section.beginner .badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: .5rem;
+  display: block;
+}
+section.beginner h2 {
+  font-size: 1.45rem;
+  margin-bottom: .2rem;
+}
+section.beginner .subhead {
+  color: var(--muted);
+  font-size: .92rem;
+  margin-bottom: 1rem;
+}
+section.beginner p {
+  margin: 0 0 .85rem 0;
+}
+section.beginner p:last-of-type { margin-bottom: 0; }
+
+footer.colophon {
+  margin-top: 2.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .82rem;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="inner">
+    <span class="eyebrow">Weekly Briefing</span>
+    <h1>Cybersecurity Digest</h1>
+    <div class="date">December 21, 2026</div>
+    <div class="tagline">What happened in the last 48 hours, plus one story from security history to help you build context.</div>
+  </div>
+</header>
+
+<section class="intro">
+  <p>This issue covers verified stories from roughly the past two to three days, grouped by category, each with a source link so you can read further. The closing section is a beginner-friendly look back at a landmark security event, unrelated to this week's news.</p>
+</section>
+
+<section class="group">
+  <h2>Breaches &amp; Incidents <span class="count">2 stories</span></h2>
+
+  <div class="card">
+    <div class="meta"><span class="tag">Breach</span><span class="tag">Aviation</span></div>
+    <h3>Changi Airport Group breach exposes passport data of 1.7 million passengers</h3>
+    <p>Singapore's airport operator disclosed on December 10 that hackers accessed a cloud system hosting flight-booking support tools, stealing booking and passport details for about 1.7 million passengers. The intrusion was detected December 6; CAG says payment card data was not affected and operations continued normally.</p>
+    <a class="source" href="https://www.esecurityplanet.com/threats/news-changi-airport-passport-data-breach-apac-singapore/" target="_blank" rel="noopener">eSecurity Planet →</a>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span class="tag">Breach</span><span class="tag">Vendor</span></div>
+    <h3>Trend Micro confirms partner portal breach after IIS exploitation</h3>
+    <p>Trend Micro disclosed on December 15 that attackers exploiting a Microsoft IIS flaw (the "NemesIIS" attacks) reached a server in Japan holding partner portal data, exposing names, emails, usernames and passwords for a subset of partners. The company reset affected passwords and has found no confirmed misuse so far.</p>
+    <a class="source" href="https://www.esecurityplanet.com/threats/news-trend-micro-partner-portal-breach-apac-japan/" target="_blank" rel="noopener">eSecurity Planet →</a>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Vulnerabilities &amp; CVEs <span class="count">3 stories</span></h2>
+
+  <div class="card">
+    <div class="meta"><span class="tag severity">CVSS 10.0</span><span class="tag">Actively exploited</span></div>
+    <h3>Max-severity Cisco ASA/FTD firewall flaw under active attack</h3>
+    <p>CVE-2026-131524, a heap-based buffer overflow in the VPN web server of Cisco ASA and FTD firewalls, lets an unauthenticated attacker crash a device or run code as root. Cisco confirmed exploitation began in November, weeks before the public disclosure; CISA added it to its Known Exploited Vulnerabilities catalog on December 16 with a December 19 patch deadline for federal agencies.</p>
+    <a class="source" href="https://www.helpnetsecurity.com/2026/12/17/cve-2026-131524-cisco-firewalls-dos/" target="_blank" rel="noopener">Help Net Security →</a>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span class="tag severity">CVSS 10.0</span><span class="tag">Actively exploited</span></div>
+    <h3>SAP NetWeaver SAML bypass lets attackers forge admin logins</h3>
+    <p>CVE-2026-120017 is a missing signature check on incoming SAML assertions in SAP NetWeaver AS ABAP, letting an unauthenticated attacker impersonate any user, including administrators. Researchers at Onapsis reported in-the-wild attacks a month after SAP patched it; organizations that applied the November patch should still review trusted identity providers, since an attacker who gained admin access beforehand could have added their own.</p>
+    <a class="source" href="https://www.helpnetsecurity.com/2026/12/16/exploiting-cve-2026-120017-sap-netweaver-saml-vulnerability/" target="_blank" rel="noopener">Help Net Security →</a>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span class="tag severity">CVSS 9.8</span><span class="tag">Under attack</span></div>
+    <h3>FortiWeb path-traversal flaw used to plant rogue admin accounts</h3>
+    <p>CVE-2026-142383 lets an unauthenticated attacker bypass authentication on the FortiWeb management interface and act with administrator privileges. Fortinet patched it December 9, but attackers are reportedly using it to create hidden admin accounts, steal TLS keys and stored credentials, and pivot into internal networks. Fortinet has not labeled it "known exploited" in its own advisory, so treat it as urgent either way and patch immediately.</p>
+    <a class="source" href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-fortiweb-flaw-to-create-rogue-admin-accounts/" target="_blank" rel="noopener">BleepingComputer →</a>
+  </div>
+</section>
+
+<section class="group">
+  <h2>Industry &amp; Policy <span class="count">2 stories</span></h2>
+
+  <div class="card">
+    <div class="meta"><span class="tag">Law enforcement</span></div>
+    <h3>Operation Dystopia disrupts Akira ransomware infrastructure</h3>
+    <p>A 13-country operation led by Europol and Eurojust seized or disrupted more than 300 servers and domains and around $3 million in cryptocurrency tied to the Akira ransomware gang, coordinated on December 9 and announced December 14. One suspect, a bulletproof hosting provider, was arrested in Romania. Akira's extortion site remains online and the group continues to operate, but officials say the action let dozens of U.S. victims avoid encryption.</p>
+    <a class="source" href="https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains" target="_blank" rel="noopener">BleepingComputer →</a>
+  </div>
+
+  <div class="card">
+    <div class="meta"><span class="tag">Policy</span><span class="tag">US Government</span></div>
+    <h3>White House orders federal agencies to use AI against AI-enabled cyber threats</h3>
+    <p>President Trump signed National Security Presidential Memorandum 19 on December 11, directing civilian federal agencies to use AI tools to find and fix security weaknesses. It sets a cascade of deadlines, including a December 26 requirement to name a senior action officer and a 30-day requirement to catalog every internet-facing system.</p>
+    <a class="source" href="https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19" target="_blank" rel="noopener">The White House →</a>
+  </div>
+</section>
+
+<section class="group">
+  <h2>AI-Driven Defense <span class="count">1 story</span></h2>
+
+  <div class="card">
+    <div class="meta"><span class="tag">New tool</span></div>
+    <h3>Zscaler launches "Agent Time Machine" to audit AI agent behavior</h3>
+    <p>Zscaler announced a set of AI agent security features on December 9, headlined by Agent Time Machine, which lets security teams replay exactly what an AI agent did over the previous seven days. The release also adds endpoint AI protection and integrates "frontier cyber models" to flag risky agent behavior and suggest remediation, aimed at companies rolling out autonomous AI agents without clear visibility into their actions.</p>
+    <a class="source" href="https://www.helpnetsecurity.com/2026/12/09/zscaler-ai-security-innovations/" target="_blank" rel="noopener">Help Net Security →</a>
+  </div>
+</section>
+
+<section class="beginner">
+  <span class="badge">Beginner Pick · Security History</span>
+  <h2>The xz Utils backdoor: how one engineer's curiosity stopped a global supply-chain attack</h2>
+  <div class="subhead">Not breaking news — a landmark 2024 story worth knowing if you're new to security</div>
+  <p>In early 2024, a Microsoft engineer named Andres Freund noticed something small but odd: SSH logins on a test system were taking slightly longer than usual, and using a bit more CPU than expected. Instead of shrugging it off, he dug in — and found that xz Utils, a compression tool used in nearly every Linux system on Earth, had been secretly modified to let an attacker with a specific secret key bypass login security entirely.</p>
+  <p>The backdoor hadn't been hacked in from the outside. It had been added by "Jia Tan," a contributor who had spent over two years patiently building trust in the open-source project, eventually becoming a co-maintainer, before slipping in the malicious code. It's one of the most sophisticated software supply-chain attacks ever documented, and because xz Utils is a dependency buried deep inside countless other programs, the backdoor could have given attackers remote access to a huge share of the servers running the internet.</p>
+  <p>Why it matters for newcomers: it's a vivid lesson that security isn't just about firewalls and passwords — it's also about who gets to touch the code you depend on, and how long a patient attacker is willing to wait. It's also a reminder that one person paying attention to something that "felt a little off" can prevent a catastrophe. Freund wasn't even looking for malware; he just didn't like that logins were half a second slower than they should have been.</p>
+</section>
+
+<footer class="colophon">
+  Cybersecurity Digest is an automated weekly briefing. Stories are drawn from public reporting and linked at the source — verify details there before acting on them.
+</footer>
+
+</div>
+</body>
+</html>
