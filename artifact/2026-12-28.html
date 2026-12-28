@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cybersecurity Digest — Dec 28, 2026</title>
+<meta name="claude:search" content="A cybersecurity news newsletter dated Dec 28, 2026, with a 'Last 48 Hours' section of grouped recent incidents, vulnerabilities, and industry news, each linked to its source, plus a 'Beginner Pick' explainer on the Log4Shell vulnerability for newcomers to the field.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* palette: deep slate + amber signal accent, cool paper background */
+    --bg: #eef1f4;
+    --panel: #ffffff;
+    --ink: #1a2230;
+    --ink-soft: #4b5567;
+    --line: #d7dce3;
+    --accent: #b5680a;
+    --accent-soft: #fdf1e0;
+    --breach: #9c3b3b;
+    --vuln: #8a6d1e;
+    --policy: #2f5f6b;
+    --good: #3a7a4e;
+    /* fonts: Space Grotesk display, Source Serif 4 body, IBM Plex Mono for meta/labels */
+    --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Source Serif 4', Georgia, serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    color-scheme: light;
+  }
+  /* layout idea: single centered column (~720px), a masthead banner, category-grouped cards in Section 2, a distinct framed feature block for the Beginner Pick */
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  a{color: var(--accent); text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);}
+  a:hover{text-decoration-color: var(--accent);}
+
+  .wrap{
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 64px;
+  }
+
+  header.masthead{
+    background: var(--ink);
+    color: #f4f1ea;
+    padding: 40px 20px 32px;
+    margin-bottom: 36px;
+  }
+  header.masthead .inner{
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .kicker{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #d8a24c;
+    margin: 0 0 10px;
+  }
+  h1.title{
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5vw, 2.8rem);
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .masthead .dateline{
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: #c9c2b3;
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .masthead .dateline span{white-space:nowrap;}
+
+  .lede{
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin: 0 0 32px;
+    max-width: 62ch;
+  }
+
+  section{margin-bottom: 44px;}
+  .section-head{
+    display:flex;
+    align-items: baseline;
+    gap: 12px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  h2.section-title{
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .section-sub{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    letter-spacing: 0.04em;
+  }
+
+  .category{margin-bottom: 28px;}
+  .category:last-child{margin-bottom:0;}
+  .category-label{
+    display:flex;
+    align-items:center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .dot{width:9px;height:9px;border-radius:50%;flex:none;}
+  .dot.breach{background:var(--breach);}
+  .dot.vuln{background:var(--vuln);}
+  .dot.policy{background:var(--policy);}
+  .dot.ai{background:var(--good);}
+  .category-label.breach{color:var(--breach);}
+  .category-label.vuln{color:var(--vuln);}
+  .category-label.policy{color:var(--policy);}
+  .category-label.ai{color:var(--good);}
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .card.breach{border-left-color: var(--breach);}
+  .card.vuln{border-left-color: var(--vuln);}
+  .card.policy{border-left-color: var(--policy);}
+  .card.ai{border-left-color: var(--good);}
+
+  .card h3{
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    letter-spacing: -0.005em;
+  }
+  .card p{margin: 0 0 10px; color: var(--ink);}
+  .card .meta{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .card .meta a{font-weight:600;}
+
+  .feature{
+    background: linear-gradient(180deg, var(--accent-soft), #fffdf9);
+    border: 1px solid #e8cfa3;
+    border-radius: 10px;
+    padding: 28px 28px 24px;
+    position: relative;
+  }
+  .feature .badge{
+    display:inline-block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  .feature h3{
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  .feature .feature-sub{
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 0 0 16px;
+  }
+  .feature p{margin: 0 0 14px;}
+  .feature p:last-of-type{margin-bottom:0;}
+  .feature .takeaway{
+    margin-top: 16px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px dashed #d8b573;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .takeaway strong{color: var(--accent);}
+
+  footer{
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 480px){
+    header.masthead{padding: 32px 16px 26px;}
+    .feature{padding: 22px 18px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="inner">
+    <p class="kicker">Cybersecurity Digest</p>
+    <h1 class="title">Cybersecurity Digest</h1>
+    <div class="dateline">
+      <span>Issue date: December 28, 2026</span>
+      <span>Coverage window: Dec 18–25, 2026</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <p class="lede">What actually happened in security over the past week or so — real breaches, real patches, real launches — plus one story from recent years to help newcomers build intuition for how these things unfold.</p>
+
+  <section id="last-48">
+    <div class="section-head">
+      <h2 class="section-title">Last Few Days in Security</h2>
+      <span class="section-sub">Verified, dated items only</span>
+    </div>
+
+    <div class="category">
+      <p class="category-label breach"><span class="dot breach"></span>Breaches &amp; Incidents</p>
+
+      <div class="card breach">
+        <h3>Coinbase loses corporate funds to a Christmas Day deposit-processing exploit</h3>
+        <p>Attackers exploited a bug in how Coinbase processed deposits to siphon off corporate cash on Dec. 25. The exchange says customer funds and accounts were never touched, and the bug has since been patched — but on-chain trackers estimate the haul at roughly $80 million, well above the "small amount" Coinbase's own statement describes.</p>
+        <p class="meta">Source: <a href="https://securityaffairs.com/206468/cyber-crime/attackers-exploit-coinbase-software-flaw-to-steal-85-million.html" target="_blank" rel="noopener">Security Affairs</a></p>
+      </div>
+
+      <div class="card breach">
+        <h3>Japan's Mynaportal exposes ~300,000 residents' data</h3>
+        <p>Japan's Digital Agency took its Mynaportal citizen-services portal offline on Dec. 25 after unauthorized access exposed names and addresses for about 300,000 people, including roughly 9,000 national ID numbers and 11,000 bank account numbers. The core My Number card system itself was not breached.</p>
+        <p class="meta">Source: <a href="https://www.ctvnews.ca/world/article/japan-says-data-of-300000-people-exposed-after-cyberattack/" target="_blank" rel="noopener">CTV News</a></p>
+      </div>
+
+      <div class="card breach">
+        <h3>Italian payments giant Nexi confirms card data theft, some CVVs included</h3>
+        <p>Nexi detected intruders in its systems on Dec. 10 and disclosed on Dec. 21 that payment details from about 42,000 transactions were stolen, with CVV codes exposed in a limited number of cases. The company says the stolen data alone can't complete transactions that require app or biometric confirmation.</p>
+        <p class="meta">Source: <a href="https://securityaffairs.com/206405/cyber-crime/nexi-confirms-data-breach-involving-payment-card-details-and-some-cvvs.html" target="_blank" rel="noopener">Security Affairs</a></p>
+      </div>
+
+      <div class="card breach">
+        <h3>Carnegie Mellon and Duke restrict access after AI-assisted attacks</h3>
+        <p>Carnegie Mellon says it identified an "AI-assisted" attack on its computing systems around Dec. 18 and temporarily locked down remote access to contain it; Duke saw a separate attack hit its Fuqua School of Business and Duke Stores sites around the same time. Neither school has disclosed a motive, an attacker, or evidence that data was taken.</p>
+        <p class="meta">Source: <a href="https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks" target="_blank" rel="noopener">Dark Reading</a></p>
+      </div>
+    </div>
+
+    <div class="category">
+      <p class="category-label vuln"><span class="dot vuln"></span>Vulnerabilities &amp; CVEs</p>
+
+      <div class="card vuln">
+        <h3>CISA orders fixes for exploited Movable Type and Quantum CatDV flaws</h3>
+        <p>CISA added four actively-exploited flaws to its Known Exploited Vulnerabilities catalog on Dec. 23, headlined by CVE-2026-125615 (CVSS 9.8) — an OS command injection bug in Movable Type's installation wizard. Federal agencies had a holiday-squeezed three-day window to patch by Dec. 26; Six Apart's workaround is simply to delete the vulnerable installer file.</p>
+        <p class="meta">Source: <a href="https://securityaffairs.com/206312/hacking/u-s-cisa-adds-quantum-catdv-server-and-six-apart-movable-type-flaws-to-its-known-exploited-vulnerabilities-catalog.html" target="_blank" rel="noopener">Security Affairs</a></p>
+      </div>
+
+      <div class="card vuln">
+        <h3>Apple patches an 8-year-old TLS certificate-validation hole</h3>
+        <p>iOS and iPadOS 27.3.1, released Dec. 21, fix CVE-2026-114015 (CVSS 8.1), a BoringSSL certificate-validation flaw that researchers are comparing to Apple's infamous 2014 "goto fail" bug for its potential to let an attacker on the same network intercept traffic. Proof-of-concept code is already public, so updating promptly matters here.</p>
+        <p class="meta">Source: <a href="https://www.mactrast.com/2026/12/apples-27-3-1-updates-plug-an-8-year-old-tls-security-hole/" target="_blank" rel="noopener">MacTrast</a></p>
+      </div>
+    </div>
+
+    <div class="category">
+      <p class="category-label ai"><span class="dot ai"></span>AI &amp; Defensive Tools</p>
+
+      <div class="card ai">
+        <h3>SCX.ai launches an AI model suite built for cyber red and blue teams</h3>
+        <p>SCX.ai launched "SCX Cyber" on Dec. 20: five purpose-built AI models split across offensive simulation (red team) and detection/response (blue team) work, deployable in a customer's own environment so prompts and findings never leave their chosen region. Six partners — including F5 and Britive — are integrating it at launch.</p>
+        <p class="meta">Source: <a href="https://itbrief.com.au/story/scx-ai-launches-cyber-suite-with-six-launch-partners" target="_blank" rel="noopener">IT Brief Australia</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="beginner-pick">
+    <div class="section-head">
+      <h2 class="section-title">Beginner Pick</h2>
+      <span class="section-sub">A story to build intuition from — not breaking news</span>
+    </div>
+
+    <div class="feature">
+      <span class="badge">Learn the fundamentals</span>
+      <h3>Log4Shell: the bug hiding inside almost everything</h3>
+      <p class="feature-sub">December 2021 · Apache Log4j vulnerability (CVE-2021-44228)</p>
+
+      <p>In December 2021 — almost exactly five years ago — researchers disclosed a flaw in Log4j, a tiny, unglamorous piece of software that millions of applications use just to write log messages ("user logged in," "file saved," that sort of thing). The bug, nicknamed Log4Shell, let an attacker take over a server just by getting it to log a single booby-trapped line of text. No password theft, no tricking a user into clicking anything — just a string of text doing the work.</p>
+
+      <p>What made it so alarming wasn't the bug's complexity — it was its reach. Log4j is a "dependency": a building block that other software quietly relies on without most people ever thinking about it. It was buried inside products from Apple, Amazon, Microsoft, Minecraft, and thousands of other companies, many of whom didn't even know they were using it. Security teams spent the following weeks scrambling just to figure out <em>which</em> of their systems contained the vulnerable code at all, let alone patch it.</p>
+
+      <p>This is why Log4Shell is such a useful first lesson: modern software is built like a tower of borrowed Lego bricks, and a crack in one brick near the bottom can shake everything stacked on top of it. It's the same basic idea behind later software-supply-chain scares — a compromised open-source package, a tampered build tool — that still show up in the news every few weeks. Understanding Log4Shell is understanding why security teams obsess over "what's actually inside our software," not just the code they wrote themselves.</p>
+
+      <div class="takeaway">
+        <strong>Why it still matters:</strong> Years later, security scanners still regularly turn up unpatched, internet-facing copies of Log4j — a reminder that finding a vulnerability is only step one; actually removing it from every corner of a sprawling codebase is the hard part.
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Cybersecurity Digest is an automated weekly roundup. Stories are drawn from public reporting linked above and may be updated as investigations continue — treat early figures (loss totals, people affected) as provisional.
+  </footer>
+
+</div>
+
+</body>
+</html>
